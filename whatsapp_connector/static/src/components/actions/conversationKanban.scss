@@ -1,0 +1,24 @@
+
+@media (min-width: 475px) and (max-width: 767px) {
+    .o_chatroom_funnel {
+        >.o_kanban_group {
+            max-width: 30rem;
+        }
+    }
+}
+.o_chatroom_funnel {
+    .o_field_many2many_tags .o_tag {
+        font-size: 0.65rem;
+    }
+    //Odoo > 18
+    article.o_kanban_record {
+        border: 0 !important;
+        padding: 0 !important;
+        > div {
+            border: 1px solid;
+            padding: var(--KanbanRecord-padding-v) var(--KanbanRecord-padding-h);
+            padding-bottom: 0;
+        }
+    }
+
+}

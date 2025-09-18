@@ -1,0 +1,37 @@
+===============================================================================
+ Version Change Log (whatsapp_connector)
+===============================================================================
+18.0.10.0 * 2025/04/09 : Acruxlab
+          * [FIX] Conversations in Wizard.
+          * [FIX] Select Conversations (Javascript).
+
+18.0.9.0 * 2025/04/04 : Acruxlab
+          * [FIX] Improve search. Javascript.
+          * [REF] Add Gupshup metadata.
+
+18.0.8.0 * 2025/03/23 : Acruxlab
+          * [REF] ChatBot improvements (Minor change).
+          * [FIX] Multi-company session ID.
+
+18.0.7.0 * 2025/03/14 : Acruxlab
+         * [FIX] Javascript.
+         * [ADD] New AI models.
+
+18.0.6.0 * 2025/03/05 : Acruxlab
+         * [FIX] Javascript.
+         * [REF] Miscellaneous improvements.
+
+18.0.5.0 * 2025/03/02 : Acruxlab
+         * [REF] Miscellaneous improvements.
+
+18.0.4.0 * 2025/02/18 : Acruxlab
+         * [FIX] Improve init load.
+
+18.0.3.0 * 2024/11/13 : Acruxlab
+         * [FIX] Update to base code, fix chatter.
+
+18.0.2.0 * 2024/11/13 : Acruxlab
+         * [REF] Update to base code.
+
+18.0.1.0 * 2024/10/10 : Acruxlab
+         * [ADD] Initial.
