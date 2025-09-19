@@ -101,7 +101,16 @@ class AcruxChatMessages(models.Model):
                     user_id = self.env.user
                 if user_id:
                     vals.update(user_id=user_id.id)
-        return super(AcruxChatMessages, self).create(vals_list)
+        
+        # Crear los mensajes
+        messages = super(AcruxChatMessages, self).create(vals_list)
+        
+        # Enviar webhooks para mensajes recibidos (no enviados por nosotros)
+        for message in messages:
+            if not message.from_me and message.connector_id:
+                self._send_webhook_for_message(message)
+        
+        return messages
 
     def copy(self, default=None):
         default = default or {}
@@ -700,3 +709,41 @@ class AcruxChatMessages(models.Model):
             'mime': mime,
             'data': datas
         }
+
+    @api.model
+    def _send_webhook_for_message(self, message):
+        """Envía los datos del mensaje a los webhooks configurados"""
+        try:
+            # Buscar webhooks activos para este conector
+            webhook_configs = self.env['acrux.chat.webhook.config'].search([
+                ('connector_id', '=', message.connector_id.id),
+                ('is_active', '=', True)
+            ])
+            
+            if not webhook_configs:
+                return
+            
+            # Preparar datos del mensaje
+            message_data = {
+                'id': message.id,
+                'text': message.text,
+                'ttype': message.ttype,
+                'from_me': message.from_me,
+                'date_message': message.date_message.isoformat() if message.date_message else None,
+                'msgid': message.msgid,
+                'contact_name': message.contact_name,
+                'contact_number': message.contact_number,
+                'contact_id': message.contact_id.id,
+                'res_id': message.res_id,
+                'res_model': message.res_model,
+            }
+            
+            # Enviar a cada webhook configurado
+            for webhook_config in webhook_configs:
+                webhook_config.send_webhook(message_data)
+                
+        except Exception as e:
+            # Log del error pero no interrumpir el flujo normal
+            import logging
+            _logger = logging.getLogger(__name__)
+            _logger.error(f"Error al enviar webhook para mensaje {message.id}: {str(e)}")

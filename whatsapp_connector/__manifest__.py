@@ -75,6 +75,8 @@
         'reports/reports.xml',
         'views/res_config_settings_views.xml',
         'views/work_queue_views.xml',
+        'views/webhook_config_views.xml',
+        'data/webhook_data.xml',
         'views/menu.xml',
     ],
     'assets': {

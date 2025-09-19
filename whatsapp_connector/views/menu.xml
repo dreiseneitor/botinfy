@@ -76,6 +76,10 @@
                 id="view_acrux_chat_work_queue_menu"
                 parent="whatsapp_connector.whatsapp_connector_settings_menu"
                 sequence="190"/>
+            <menuitem action="action_webhook_config"
+                id="menu_webhook_config"
+                parent="whatsapp_connector.whatsapp_connector_settings_menu"
+                sequence="200"/>
 
     </data>
 </odoo>

@@ -30,3 +30,4 @@ from . import ConversationPanel
 from . import WcConnector
 from . import WcConversation
 from . import WcMessage
+from . import WebhookConfig

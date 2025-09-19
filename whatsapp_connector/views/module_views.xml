@@ -14,4 +14,105 @@
         </field>
     </record>
 
+    <!-- Incluir vistas de webhook config -->
+    <record id="view_webhook_config_tree" model="ir.ui.view">
+        <field name="name">acrux.chat.webhook.config.tree</field>
+        <field name="model">acrux.chat.webhook.config</field>
+        <field name="arch" type="xml">
+            <tree string="Webhook Configurations">
+                <field name="name"/>
+                <field name="connector_id"/>
+                <field name="webhook_url"/>
+                <field name="is_active"/>
+                <field name="last_success"/>
+                <field name="last_error"/>
+                <field name="success_count"/>
+                <field name="error_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_webhook_config_form" model="ir.ui.view">
+        <field name="name">acrux.chat.webhook.config.form</field>
+        <field name="model">acrux.chat.webhook.config</field>
+        <field name="arch" type="xml">
+            <form string="Webhook Configuration">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="test_webhook" type="object" class="oe_stat_button" icon="fa-play">
+                            <field name="is_active" widget="boolean_button" options='{"terminology": "active"}'/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Nombre del webhook"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="connector_id" required="1"/>
+                            <field name="webhook_url" required="1"/>
+                            <field name="is_active"/>
+                        </group>
+                        <group>
+                            <field name="timeout"/>
+                            <field name="retry_attempts"/>
+                        </group>
+                    </group>
+                    <group string="Datos a Incluir">
+                        <field name="include_message_data"/>
+                        <field name="include_conversation_data"/>
+                        <field name="include_attachment_data"/>
+                    </group>
+                    <group string="Headers Personalizados">
+                        <field name="custom_headers" widget="ace" options="{'mode': 'json'}"/>
+                    </group>
+                    <group string="Estadísticas">
+                        <field name="last_success" readonly="1"/>
+                        <field name="last_error" readonly="1"/>
+                        <field name="success_count" readonly="1"/>
+                        <field name="error_count" readonly="1"/>
+                    </group>
+                    <group string="Último Error" attrs="{'invisible': [('error_message', '=', False)]}">
+                        <field name="error_message" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_webhook_config_search" model="ir.ui.view">
+        <field name="name">acrux.chat.webhook.config.search</field>
+        <field name="model">acrux.chat.webhook.config</field>
+        <field name="arch" type="xml">
+            <search string="Webhook Configurations">
+                <field name="name"/>
+                <field name="connector_id"/>
+                <field name="webhook_url"/>
+                <separator/>
+                <filter string="Activos" name="active" domain="[('is_active', '=', True)]"/>
+                <filter string="Inactivos" name="inactive" domain="[('is_active', '=', False)]"/>
+                <separator/>
+                <filter string="Con Errores" name="with_errors" domain="[('error_count', '>', 0)]"/>
+                <filter string="Sin Errores" name="without_errors" domain="[('error_count', '=', 0)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_webhook_config" model="ir.actions.act_window">
+        <field name="name">Configuración de Webhooks</field>
+        <field name="res_model">acrux.chat.webhook.config</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_webhook_config_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configura webhooks para enviar mensajes a n8n
+            </p>
+            <p>
+                Los webhooks permiten enviar automáticamente los mensajes recibidos
+                a un servidor de n8n para procesamiento adicional.
+            </p>
+        </field>
+    </record>
+
 </odoo>
